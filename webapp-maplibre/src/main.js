@@ -127,11 +127,13 @@ map.on('load', () => {
     }
   });
 
+  // layer vector area
   map.addSource('pulau', {
     type: 'geojson',
     data: areaData
   });
 
+  // layer fill area
   map.addLayer({
     id: 'pulau-indonesia',
     type: 'fill',
@@ -142,4 +144,24 @@ map.on('load', () => {
       'fill-outline-color': '#000000'
     }
   });
-});
+
+  // layer raster
+  map.addSource('gambar', {
+    type: 'image',
+    url: 'https://upload.wikimedia.org/wikipedia/commons/3/33/Peta_indonesia.jpg',
+    coordinates: [
+      // top-left, top-right, bottom-right, bottom-left
+      [95.0, 6.0], // top-left
+      [141.0, 6.0], // top-right
+      [141.0, -11.0], // bottom-right
+      [95.0, -11.0] // bottom-left
+    ]
+  });
+  
+  map.addLayer({
+    id: 'peta-indonesia',
+    type: 'raster',
+    source: 'gambar'
+  });
+
+})

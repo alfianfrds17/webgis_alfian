@@ -1,5 +1,6 @@
 import { Map } from 'maplibre-gl';
 import naturalearthdata from "./data/ne.geojson?url";
+import areaData from "./data/area.geojson?url"
 
 const mapElement = document.createElement('div');
 mapElement.id = 'map';
@@ -126,4 +127,19 @@ map.on('load', () => {
     }
   });
 
+  map.addSource('pulau', {
+    type: 'geojson',
+    data: areaData
+  });
+
+  map.addLayer({
+    id: 'pulau-indonesia',
+    type: 'fill',
+    source: 'pulau',
+    paint: {
+      'fill-color': '#0cb36d',
+      'fill-opacity': 0.5,
+      'fill-outline-color': '#000000'
+    }
+  });
 });

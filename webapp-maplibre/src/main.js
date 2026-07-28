@@ -1,10 +1,11 @@
 import { Map } from 'maplibre-gl';
 import naturalearthdata from "./data/ne.geojson?url";
 import areaData from "./data/area.geojson?url"
+import { addKotaLayer, addPulauLayer } from './layers/vector.js';
 
 const mapElement = document.createElement('div');
 mapElement.id = 'map';
-mapElement.style.height = '500px';
+mapElement.style.height = '700px';
 document.body.appendChild(mapElement);
 
 const map = new Map({
@@ -98,24 +99,9 @@ const map = new Map({
 
 map.on('load', () => {
 
-  map.addSource('kota', {
-    type: 'geojson',
-    data: naturalearthdata
-  });
-
-  // Titik
-  map.addLayer({
-    id: 'titik-kota',
-    type: 'circle',
-    source: 'kota',
-    paint: {
-      'circle-radius': 10,
-      'circle-color': '#FF0000',
-      'circle-stroke-width': 2,
-      'circle-stroke-color': '#FFFFFF'
-    }
-  });
-
+  addKotaLayer(map);
+  addPulauLayer(map);
+  
   // Garis
   map.addLayer({
     id: 'jalur-jakarta-surabaya',
@@ -127,41 +113,23 @@ map.on('load', () => {
     }
   });
 
-  // layer vector area
-  map.addSource('pulau', {
-    type: 'geojson',
-    data: areaData
-  });
-
-  // layer fill area
-  map.addLayer({
-    id: 'pulau-indonesia',
-    type: 'fill',
-    source: 'pulau',
-    paint: {
-      'fill-color': '#0cb36d',
-      'fill-opacity': 0.5,
-      'fill-outline-color': '#000000'
-    }
-  });
-
-  // layer raster
-  map.addSource('gambar', {
-    type: 'image',
-    url: 'https://upload.wikimedia.org/wikipedia/commons/3/33/Peta_indonesia.jpg',
-    coordinates: [
-      // top-left, top-right, bottom-right, bottom-left
-      [95.0, 6.0], // top-left
-      [141.0, 6.0], // top-right
-      [141.0, -11.0], // bottom-right
-      [95.0, -11.0] // bottom-left
-    ]
-  });
+  // // layer raster
+  // map.addSource('gambar', {
+  //   type: 'image',
+  //   url: 'https://upload.wikimedia.org/wikipedia/commons/3/33/Peta_indonesia.jpg',
+  //   coordinates: [
+  //     // top-left, top-right, bottom-right, bottom-left
+  //     [95.0, 6.0], // top-left
+  //     [141.0, 6.0], // top-right
+  //     [141.0, -11.0], // bottom-right
+  //     [95.0, -11.0] // bottom-left
+  //   ]
+  // });
   
-  map.addLayer({
-    id: 'peta-indonesia',
-    type: 'raster',
-    source: 'gambar'
-  });
+  // map.addLayer({
+  //   id: 'peta-indonesia',
+  //   type: 'raster',
+  //   source: 'gambar'
+  // });
 
 })
